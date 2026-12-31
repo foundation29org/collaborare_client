@@ -262,6 +262,12 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
 }
 
+private escapeHtml(value: unknown): string {
+  const element = document.createElement('div');
+  element.textContent = String(value ?? '');
+  return element.innerHTML;
+}
+
 showMoreInfoDiagnosePopup(index?){
   this.loadingOneDisease = true;
   if(index !== null && index !== undefined){
@@ -275,7 +281,7 @@ showMoreInfoDiagnosePopup(index?){
   console.log(this.actualInfoOneDisease)
   Swal.fire({
       title: this.translate.instant("generics.Are you sure?"),
-      html: '<p class="mt-2">You have selected: '+this.actualInfoOneDisease.name+'</p><p class="mt-2">'+this.actualInfoOneDisease.id+'</p>',
+      html: '<p class="mt-2">You have selected: '+this.escapeHtml(this.actualInfoOneDisease.name)+'</p><p class="mt-2">'+this.escapeHtml(this.actualInfoOneDisease.id)+'</p>',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#F55252',
