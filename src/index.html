@@ -65,6 +65,20 @@
 
   </style>
 
+<script>
+    // The sign-in link carries the email and a key. They are kept for the login page and removed
+    // from the address before Hotjar and Google Analytics load, so they never see them.
+    (function () {
+      var local = location.hostname == "localhost" || location.hostname == "127.0.0.1";
+      var params = new URLSearchParams(location.search);
+      if (!params.has('email') || !params.has('key') || (location.protocol != 'https:' && !local)) return;
+      window.signInLink = location.search;
+      params.delete('email');
+      params.delete('key');
+      var rest = params.toString();
+      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    })();
+</script>
 <script async type="text/javascript">
     var isMobile = false;
     var touchDevice = (navigator.maxTouchPoints || 'ontouchstart' in document.documentElement);

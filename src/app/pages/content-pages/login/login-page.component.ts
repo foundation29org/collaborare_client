@@ -52,7 +52,9 @@ export class LoginPageComponent implements OnDestroy, OnInit{
      }
 
      ngOnInit() {
-       const urlParams = new URLSearchParams(window.location.search);
+       // index.html takes the email and the key out of the address
+       const urlParams = new URLSearchParams((window as any).signInLink || window.location.search);
+        delete (window as any).signInLink;
         const email = decodeURIComponent(urlParams.get('email') || '');
         const key = decodeURIComponent(urlParams.get('key') || '');
         if(email && key){
